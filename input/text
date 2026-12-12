@@ -1,5 +1,16 @@
 以下の内容でblenderで動くPythonコードを作成して
 仕事の流れを知りたいので、人が動くさまを表現して
+可能な限り詳細に作成して
+
+bpy.ops.object.select_all(action='SELECT')
+bpy.ops.object.delete()
+bpy.ops.text.run_script()
+Python: Traceback (most recent call last):
+  File "\テキスト", line 316, in <module>
+  File "\テキスト", line 214, in build
+  File "\テキスト", line 190, in setup
+KeyError: 'bpy_prop_collection[key]: key "Background" not found'
+
 
 地下鉄　谷町九丁目駅/★百貨店でのお仕事★什器搬入出スタッフ♪
 仕事時間
