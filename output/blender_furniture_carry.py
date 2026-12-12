@@ -8,7 +8,8 @@
 約60秒 / 1440フレーム / 1920x1080 / 24FPS
 
 使い方: BlenderのScriptingワークスペースで開いてRun Script。
-        Ctrl+F12でPNG連番を furniture_carry_frames/ に出力。
+        Ctrl+F12でMP4動画 furniture_carry.mp4 を出力
+        （EXPORT_MP4=FalseにするとPNG連番出力）。
 注意: ノードは名前ではなくタイプで検索するため、Blenderの表示言語が
       日本語でも英語でも動作します。
 """
@@ -18,6 +19,7 @@ import os
 
 FPS = 24
 FRAME_END = 1440
+EXPORT_MP4 = True  # FalseでPNG連番出力
 
 
 # ---------------------------------------------------------------- 基本部品
@@ -266,9 +268,19 @@ def setup():
     bg.inputs[1].default_value = 0.5
     base = os.path.dirname(os.path.abspath(__file__)) \
         if "__file__" in globals() else os.path.expanduser("~")
-    scene.render.filepath = os.path.join(base, "furniture_carry_frames",
-                                         "frame_")
-    scene.render.image_settings.file_format = "PNG"
+    if EXPORT_MP4:
+        # Blender内蔵FFmpegでMP4（H.264）を直接出力
+        scene.render.filepath = os.path.join(base, "furniture_carry.mp4")
+        scene.render.image_settings.file_format = "FFMPEG"
+        scene.render.ffmpeg.format = "MPEG4"
+        scene.render.ffmpeg.codec = "H264"
+        scene.render.ffmpeg.constant_rate_factor = "MEDIUM"
+        scene.render.ffmpeg.ffmpeg_preset = "GOOD"
+        scene.render.ffmpeg.gopsize = FPS * 2
+    else:
+        scene.render.filepath = os.path.join(base, "furniture_carry_frames",
+                                             "frame_")
+        scene.render.image_settings.file_format = "PNG"
 
     bpy.ops.object.camera_add(location=(0, -19, 9.5),
                               rotation=(math.radians(64), 0, 0))
