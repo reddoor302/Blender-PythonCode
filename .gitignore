@@ -1,5 +1,6 @@
 output/*
 !output/.gitkeep
+!output/*.py
 *.mp4
 *.blend1
 __pycache__/
