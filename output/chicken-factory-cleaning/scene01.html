@@ -28,6 +28,7 @@ select{background:#0f2a1a;color:#fff;border:1px solid #4ade80;border-radius:10px
 <script type="module">
 import * as THREE from 'three';
 const SCENES=[{"title": "シーン1：オープニング・仕事の概要", "narration": ["今回は、鶏肉加工工場での清掃スタッフのお仕事について説明します。", "製造ラインや工場内の壁、床、天井などを清掃し、食品を扱う現場の衛生環境を整える仕事です。", "未経験の方にも分かるように、一日の仕事の流れを紹介します。"], "bullets": ["鶏肉加工工場の清掃スタッフ", "清掃・衛生管理・工場内の環境整備", "初心者向け作業マニュアル"]}];
+const SCENE_OFFSET=0;const SCENE_TOTAL=11;
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -212,7 +213,7 @@ function showLine(){const s=SCENES[sceneIdx];const text=s.narration[lineIdx]||''
  $('subtitle').textContent=text||s.title;lineStart=performance.now();if(playing)speak(text);
  const total=SCENES.reduce((a,x)=>a+x.narration.length,0);
  const done=SCENES.slice(0,sceneIdx).reduce((a,x)=>a+x.narration.length,0)+lineIdx;
- $('fill').style.width=(done/total*100)+'%';$('clock').textContent='シーン '+(sceneIdx+1)+' / '+SCENES.length;}
+ $('fill').style.width=(done/total*100)+'%';$('clock').textContent='シーン '+(SCENE_OFFSET+sceneIdx+1)+' / '+SCENE_TOTAL;}
 function advance(){const s=SCENES[sceneIdx];
  if(lineIdx<s.narration.length-1){lineIdx++;showLine();}
  else if(sceneIdx<SCENES.length-1)showScene(sceneIdx+1);
@@ -225,11 +226,11 @@ sel.onchange=()=>showScene(+sel.value);
 $('tts').onclick=()=>{tts=!tts;$('tts').textContent=tts?'🔊 音声ON':'🔇 音声OFF';
  if(!tts&&'speechSynthesis' in window)speechSynthesis.cancel();};
 showScene(0);
-const clockT=new THREE.Clock();let camPos=CAMS[0][0].clone(),camLook=CAMS[0][1].clone();
+const clockT=new THREE.Clock();let camPos=CAMS[SCENE_OFFSET][0].clone(),camLook=CAMS[SCENE_OFFSET][1].clone();
 function animate(){requestAnimationFrame(animate);const t=clockT.getElapsedTime();
  if(playing&&performance.now()-lineStart>lineDuration(SCENES[sceneIdx].narration[lineIdx]||''))advance();
- choreograph(Math.min(sceneIdx,10),t);
- const[c,l]=CAMS[Math.min(sceneIdx,10)];
+ choreograph(Math.min(SCENE_OFFSET+sceneIdx,10),t);
+ const[c,l]=CAMS[Math.min(SCENE_OFFSET+sceneIdx,10)];
  const drift=new THREE.Vector3(Math.sin(t*.12)*1.4,Math.sin(t*.09)*.6,0);
  camPos.lerp(c.clone().add(drift),.025);camLook.lerp(l,.03);
  camera.position.copy(camPos);camera.lookAt(camLook);

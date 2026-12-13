@@ -28,6 +28,7 @@ select{background:#0f2a1a;color:#fff;border:1px solid #4ade80;border-radius:10px
 <script type="module">
 import * as THREE from 'three';
 const SCENES=[{"title": "シーン11：退勤・仕事のまとめ", "narration": ["以上が、鶏肉加工工場の清掃スタッフの仕事の流れです。", "この仕事で大切なのは、丁寧に清掃すること、衛生ルールを守ること、そして安全を第一に行動することです。", "特に脚立作業や濡れた床には十分注意しましょう。", "勤務時間は午前9時から午後5時まで。", "時給2,000円、実働7時間で想定日給は14,000円です。", "お疲れさまでした。"], "bullets": ["勤務時間：09:00～17:00", "時給：2,000円", "実働：7時間", "想定日給：14,000円", "丁寧な清掃・衛生管理・安全第一", "勤務終了：17:00"]}];
+const SCENE_OFFSET=10;const SCENE_TOTAL=11;
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -212,7 +213,7 @@ function showLine(){const s=SCENES[sceneIdx];const text=s.narration[lineIdx]||''
  $('subtitle').textContent=text||s.title;lineStart=performance.now();if(playing)speak(text);
  const total=SCENES.reduce((a,x)=>a+x.narration.length,0);
  const done=SCENES.slice(0,sceneIdx).reduce((a,x)=>a+x.narration.length,0)+lineIdx;
- $('fill').style.width=(done/total*100)+'%';$('clock').textContent='シーン '+(sceneIdx+1)+' / '+SCENES.length;}
+ $('fill').style.width=(done/total*100)+'%';$('clock').textContent='シーン '+(SCENE_OFFSET+sceneIdx+1)+' / '+SCENE_TOTAL;}
 function advance(){const s=SCENES[sceneIdx];
  if(lineIdx<s.narration.length-1){lineIdx++;showLine();}
  else if(sceneIdx<SCENES.length-1)showScene(sceneIdx+1);
@@ -225,11 +226,11 @@ sel.onchange=()=>showScene(+sel.value);
 $('tts').onclick=()=>{tts=!tts;$('tts').textContent=tts?'🔊 音声ON':'🔇 音声OFF';
  if(!tts&&'speechSynthesis' in window)speechSynthesis.cancel();};
 showScene(0);
-const clockT=new THREE.Clock();let camPos=CAMS[0][0].clone(),camLook=CAMS[0][1].clone();
+const clockT=new THREE.Clock();let camPos=CAMS[SCENE_OFFSET][0].clone(),camLook=CAMS[SCENE_OFFSET][1].clone();
 function animate(){requestAnimationFrame(animate);const t=clockT.getElapsedTime();
  if(playing&&performance.now()-lineStart>lineDuration(SCENES[sceneIdx].narration[lineIdx]||''))advance();
- choreograph(Math.min(sceneIdx,10),t);
- const[c,l]=CAMS[Math.min(sceneIdx,10)];
+ choreograph(Math.min(SCENE_OFFSET+sceneIdx,10),t);
+ const[c,l]=CAMS[Math.min(SCENE_OFFSET+sceneIdx,10)];
  const drift=new THREE.Vector3(Math.sin(t*.12)*1.4,Math.sin(t*.09)*.6,0);
  camPos.lerp(c.clone().add(drift),.025);camLook.lerp(l,.03);
  camera.position.copy(camPos);camera.lookAt(camLook);
