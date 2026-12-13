@@ -20,3 +20,4 @@ Three.jsはCDNから読み込むため、再生にはインターネット接続
 ## 収録作品
 
 - `output/osaka-castle-hall-manual.html`：大阪城ホール ライブ搬入作業マニュアル（全19シーン、ナレーション字幕・音声読み上げ付き）
+- `output/furniture-carry-manual.html`：什器搬入出スタッフ 仕事の流れ（全7シーン）
