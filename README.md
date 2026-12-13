@@ -21,3 +21,10 @@ Three.jsはCDNから読み込むため、再生にはインターネット接続
 
 - `output/osaka-castle-hall-manual.html`：大阪城ホール ライブ搬入作業マニュアル（全19シーン、ナレーション字幕・音声読み上げ付き）
 - `output/furniture-carry-manual.html`：什器搬入出スタッフ 仕事の流れ（全7シーン）
+
+## フォルダー単位の処理
+
+- `input/<作品>/scene01.md`〜`scene19.md`：シーンごとに分けた台本（1ファイル1シーン）
+- `output/<作品>/scene01.html`〜：シーンごとに処理したHTML（1ファイル1シーン）
+- `output/<作品>/index.html`：全シーンを順に繋ぐ一覧ページ
+- 処理は `python tools/build_scenes.py <作品名>` で、1ファイルずつ出力します
